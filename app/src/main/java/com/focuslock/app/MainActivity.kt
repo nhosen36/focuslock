@@ -177,6 +177,7 @@ private fun App(store: SessionStore) {
     var paywallOut by remember { mutableStateOf(false) }
     var showBreathing by remember { mutableStateOf(false) }
     var lastCompletedMinutes by remember { mutableStateOf(0) }
+    var showFeedback by remember { mutableStateOf(false) }
     var unlocked by remember { mutableStateOf<List<String>>(emptyList()) }
     val ctx = LocalContext.current
     val appCtx = ctx.applicationContext
@@ -215,6 +216,36 @@ private fun App(store: SessionStore) {
             }
             if (!store.isActive) finish()
         }
+    }
+
+    LaunchedEffect(onboarded, active, showBreathing, showPaywall, unlocked) {
+        if (onboarded && !active && !showBreathing && !showPaywall && unlocked.isEmpty()) {
+            if (FeedbackManager.shouldAsk(appCtx, store.stats)) {
+                delay(600)
+                showFeedback = true
+            }
+        }
+    }
+
+    if (showFeedback && unlocked.isEmpty() && !active && !showBreathing) {
+        FeedbackDialog(
+            onRate = {
+                FeedbackManager.markAsked(appCtx, store.stats)
+                showFeedback = false
+                val act = ctx.findActivity()
+                if (act != null) FeedbackManager.launchInAppReview(act)
+                else FeedbackManager.openPlayStoreListing(appCtx)
+            },
+            onEmailFeedback = {
+                FeedbackManager.markAsked(appCtx, store.stats)
+                showFeedback = false
+                FeedbackManager.sendFeedbackEmail(appCtx)
+            },
+            onDismiss = {
+                FeedbackManager.markAsked(appCtx, store.stats)
+                showFeedback = false
+            }
+        )
     }
 
     if (unlocked.isNotEmpty()) {

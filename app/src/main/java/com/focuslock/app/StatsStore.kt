@@ -52,6 +52,7 @@ class StatsStore(context: Context) {
     }
 
     fun totalMinutes(): Int = load().values.sumOf { it.minutes }
+    fun totalSessions(): Int = load().values.sumOf { it.sessions }
 
     /** Focused minutes in the current calendar month. Used for the free monthly allowance. */
     fun minutesThisMonth(): Int {

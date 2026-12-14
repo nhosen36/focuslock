@@ -30,10 +30,10 @@
             android:name="com.google.android.gms.ads.MobileAdsInitProvider"
             tools:node="remove" />
 
-        <!-- Google's public TEST app ID. Replace with your AdMob app ID before release. -->
+        <!-- Production Google AdMob App ID for FocusLock (com.dwit.focuslock). -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-5143929087356841~3041599171" />
 
         <activity
             android:name=".MainActivity"

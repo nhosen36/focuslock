@@ -5,8 +5,8 @@ plugins {
 }
 
 // Release values come from the command line (CI passes them): -PversionCode=12 -PversionName=1.0.3
-val appVersionCode = (findProperty("versionCode") as String?)?.toInt() ?: 10
-val appVersionName = (findProperty("versionName") as String?) ?: "1.0.9"
+val appVersionCode = (findProperty("versionCode") as String?)?.toInt() ?: 11
+val appVersionName = (findProperty("versionName") as String?) ?: "1.0.10"
 
 android {
     namespace = "com.focuslock.app"
@@ -62,4 +62,5 @@ dependencies {
     implementation("com.android.billingclient:billing-ktx:8.0.0")
     implementation("com.google.android.gms:play-services-ads:23.6.0")
     implementation("com.google.android.ump:user-messaging-platform:3.1.0")
+    implementation("com.google.android.play:review-ktx:2.0.2")
 }
